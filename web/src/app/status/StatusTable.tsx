@@ -24,7 +24,7 @@ function Row({ path, feature, screen }: (typeof ROUTES)[number]) {
   return (
     <tr>
       <th scope="row">{screen ? <Link href={screen}>{feature}</Link> : feature}</th>
-      <td>
+      <td className="wide">
         <code>GET {path}</code>
       </td>
       <td>
@@ -36,11 +36,14 @@ function Row({ path, feature, screen }: (typeof ROUTES)[number]) {
 
 export function StatusTable() {
   return (
-    <table className="status">
+    <div className="card table-wrap">
+    <table className="table">
       <thead>
         <tr>
           <th scope="col">Feature</th>
-          <th scope="col">Route</th>
+          <th scope="col" className="wide">
+            Route
+          </th>
           <th scope="col">Backend says</th>
         </tr>
       </thead>
@@ -50,5 +53,6 @@ export function StatusTable() {
         ))}
       </tbody>
     </table>
+    </div>
   );
 }

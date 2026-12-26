@@ -30,7 +30,7 @@ _FOREIGN_REGIONS = (
         "United States|United Kingdom|Great Britain|England|Canada|Mexico|Brazil|Colombia|"
         "Costa Rica|Ireland|France|Germany|Spain|Portugal|Italy|Netherlands|Belgium|Luxembourg|"
         "Switzerland|Sweden|Norway|Denmark|Finland|Poland|Czech Republic|Hungary|Romania|Serbia|"
-        "Greece|Croatia|Korea|Europe|North America|Latin America|Americas|AMER|"
+        "Greece|Croatia|Korea|Europe|North America|Latin America|Americas|AMER|NAMER|"
         "Israel|United Arab Emirates|UAE|Saudi Arabia|Japan|South Korea|China|Taiwan|"
         "Hong Kong|Singapore|Malaysia|Indonesia|Thailand|Philippines|Australia|New Zealand|"
         "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|"
@@ -69,10 +69,13 @@ def _is_foreign(place: str) -> bool:
 def _places(source: str, payload: dict[str, Any]) -> list[Any]:
     """Every place a job board gives for one job."""
     if source == "greenhouse":
-        offices = payload.get("offices") or []
-        return [(payload.get("location") or {}).get("name")] + [
-            office.get(key) for office in offices for key in ("name", "location")
+        # An office's name and address describe one place: "Pittsburgh" alone is not recognised,
+        # "Pittsburgh, Pennsylvania, United States" is.
+        offices = [
+            ", ".join(part for part in (o.get("name"), o.get("location")) if part)
+            for o in payload.get("offices") or []
         ]
+        return [(payload.get("location") or {}).get("name"), *offices]
     if source == "lever":
         categories = payload.get("categories") or {}
         india = "India" if payload.get("country") == "IN" else None
@@ -88,10 +91,15 @@ def _places(source: str, payload: dict[str, Any]) -> list[Any]:
     return []  # an unknown source is never filtered
 
 
+def mentions_india(places: list[str]) -> bool:
+    """True when a place is in India, or is a region that includes it."""
+    return any(_KEEP.search(place) for place in places)
+
+
 def is_outside_india(source: str, payload: dict[str, Any]) -> bool:
     """True only when the listing is clearly outside India."""
     text = [p for p in _places(source, payload) if isinstance(p, str)]
-    if any(_KEEP.search(p) for p in text):
+    if mentions_india(text):
         return False
     segments = [s.strip() for p in text for s in _SEPARATORS.split(p)]
     segments = [s for s in segments if s and s.lower() not in _WORK_STYLE]

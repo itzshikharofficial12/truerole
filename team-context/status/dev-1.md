@@ -4,6 +4,7 @@ Last updated: 26 Dec
 
 ## Done
 
+- Local preview of collected listings in the web app (`feat/listing-preview`)
 - Greenhouse, Lever and Ashby collectors (PR #3, open)
 - Company list (37 boards) and `python -m truerole.engine.jobs` (PR #3, open)
 - First version of the web app and the agent guide (PR #2, merged)

@@ -71,3 +71,17 @@
 }
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
 @media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+/* App screens: a light workbench. Orange marks the current place and things to notice. */
+:root {
+  --color-canvas: oklch(94% 0.006 265);
+  --color-surface: oklch(99% 0.002 265);
+  --color-sunken: oklch(95.5% 0.006 265);
+  --color-line: oklch(89% 0.008 265);
+  --color-accent-soft: oklch(94% 0.045 60);
+  --color-success-soft: oklch(94% 0.04 150);
+  --color-error-soft: oklch(94% 0.035 25);
+  --shadow-panel: 0 1px 2px oklch(24% 0.06 268 / 0.06), 0 10px 24px -14px oklch(24% 0.06 268 / 0.18);
+  --radius-panel: 20px;
+  --radius-control: 12px;
+  --sidebar: 15.5rem;
+}

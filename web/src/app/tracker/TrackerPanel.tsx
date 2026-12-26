@@ -3,5 +3,5 @@
 import { EndpointPanel } from "@/components/EndpointPanel";
 
 export function TrackerPanel() {
-  return <EndpointPanel path="/me/applications" expects="Your applications" />;
+  return <EndpointPanel path="/me/applications" expects="Your applications" compact />;
 }

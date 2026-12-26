@@ -18,9 +18,11 @@ export default function TrackerPage() {
     <AppShell title="Tracker" intro="Where every application stands. Only you can see it.">
       <TrackerPanel />
       {BOARDS.map(({ name, stages }) => (
-        <section key={name} className="board">
-          <h2>{name}</h2>
-          <ol tabIndex={0} aria-label={`${name} stages`}>
+        <section key={name} className="card">
+          <div className="card__head">
+            <h2>{name}</h2>
+          </div>
+          <ol className="board" tabIndex={0} aria-label={`${name} stages`}>
             {stages.map((stage) => (
               <li key={stage}>
                 <h3>{stage}</h3>

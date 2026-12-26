@@ -33,13 +33,32 @@ interface Props<T> {
   expects: string;
   /** Omit while the response shape is not agreed. */
   children?: (data: T) => ReactNode;
+  /** One line instead of a panel, for screens that have content of their own. */
+  compact?: boolean;
 }
 
-export function EndpointPanel<T>({ path, expects, children }: Props<T>) {
+export function EndpointPanel<T>({ path, expects, children, compact }: Props<T>) {
   const state = useEndpoint<T>(path);
   if (state.kind === "ready" && children) return <>{children(state.data)}</>;
 
   const { label, detail } = describe(state);
+  if (state.kind === "loading" && !compact) {
+    return (
+      <div className="card skeleton" role="status">
+        <span className="visually-hidden">Loading</span>
+      </div>
+    );
+  }
+  if (compact) {
+    return (
+      <p className="strip" role="status">
+        <span className={`chip chip--${state.kind}`}>{label}</span>
+        <span>
+          {expects}: {detail}
+        </span>
+      </p>
+    );
+  }
   return (
     <section className="panel" role="status">
       <p className={`chip chip--${state.kind}`}>{label}</p>

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Opportunity" };
 
 export default function OpportunityPage({ params }: PageProps<"/opportunities/[id]">) {
   return (
-    <AppShell title="Opportunity" intro="Apply on the official site, then tell us if you did.">
+    <AppShell>
       <Suspense fallback={<p role="status">Loading…</p>}>
         {params.then(({ id }) => (
           <Detail id={id} />

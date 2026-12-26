@@ -26,7 +26,7 @@ export interface EventDetails {
 
 export interface Opportunity {
   id: string | null;
-  type: OpportunityType;
+  type: OpportunityType | null; // null only in the unchecked preview
   title: string;
   organization: string;
   description: string | null;
@@ -39,4 +39,23 @@ export interface Opportunity {
   event: EventDetails | null;
   apply_url: string;
   source_key: string;
+  status: string;
+}
+
+/** One page of GET /opportunities. */
+export interface OpportunityPage {
+  items: Opportunity[];
+  total: number;
+}
+
+/** One board's latest collection result (backend/truerole/engine/jobs/runner.py). */
+export interface BoardResult {
+  company: string;
+  source: string;
+  board: string;
+  ok: boolean;
+  count: number | null;
+  kept: number | null;
+  error: string | null;
+  finished_at: string;
 }

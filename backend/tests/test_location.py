@@ -21,6 +21,7 @@ def greenhouse(location: str | None, *offices: str) -> dict:
         "US / Canada",
         "Poland OR Romania OR Dublin",
         "Remote - North America",
+        "Remote - NAMER",
         "San Francisco, CA • New York, NY • United States",
         "Indianapolis, Indiana",
     ],
@@ -60,6 +61,12 @@ def test_india_or_unclear_is_kept(location) -> None:
 def test_greenhouse_offices_count() -> None:
     assert is_outside_india("greenhouse", greenhouse("Hybrid", "London"))
     assert not is_outside_india("greenhouse", greenhouse("London", "Pune"))
+
+
+def test_greenhouse_office_name_and_address_are_one_place() -> None:
+    job = greenhouse("New York")
+    job["offices"] = [{"name": "Pittsburgh", "location": "Pittsburgh, Pennsylvania"}]
+    assert is_outside_india("greenhouse", job)
 
 
 def test_lever_and_ashby_fields() -> None:

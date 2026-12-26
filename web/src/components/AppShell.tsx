@@ -1,35 +1,51 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 
-const LINKS = [
-  { href: "/feed", label: "Feed" },
-  { href: "/explore", label: "Explore" },
-  { href: "/tracker", label: "Tracker" },
-  { href: "/profile", label: "Profile" },
-  { href: "/admin/review", label: "Review queue" },
-  { href: "/admin/sources", label: "Sources" },
-  { href: "/admin/dashboards", label: "Dashboards" },
-  { href: "/status", label: "Build status" },
+import { Icon, type IconName } from "./Icon";
+
+const GROUPS: { name: string; links: { href: string; label: string; icon: IconName }[] }[] = [
+  {
+    name: "Student",
+    links: [
+      { href: "/feed", label: "Feed", icon: "feed" },
+      { href: "/explore", label: "Explore", icon: "explore" },
+      { href: "/tracker", label: "Tracker", icon: "tracker" },
+      { href: "/profile", label: "Profile", icon: "profile" },
+    ],
+  },
+  {
+    name: "Admin",
+    links: [
+      { href: "/admin/dashboards", label: "Overview", icon: "overview" },
+      { href: "/admin/sources", label: "Sources", icon: "sources" },
+      { href: "/admin/review", label: "Review queue", icon: "review" },
+      { href: "/status", label: "Build status", icon: "status" },
+    ],
+  },
 ];
 
-function NavLinks() {
-  const pathname = usePathname();
-  return LINKS.map(({ href, label }) => (
-    <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
-      {label}
-    </Link>
+function Links({ pathname }: { pathname: string | null }) {
+  return GROUPS.map(({ name, links }) => (
+    <div key={name} className="side__group">
+      <p>{name}</p>
+      {links.map(({ href, label, icon }) => (
+        <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+          <Icon name={icon} />
+          {label}
+        </Link>
+      ))}
+    </div>
   ));
 }
 
-function PlainLinks() {
-  return LINKS.map(({ href, label }) => (
-    <Link key={href} href={href}>
-      {label}
-    </Link>
-  ));
+function CurrentLinks() {
+  const pathname = usePathname();
+  // A job page is part of Explore.
+  return <Links pathname={pathname.startsWith("/opportunities/") ? "/explore" : pathname} />;
 }
 
 export function AppShell({
@@ -37,31 +53,47 @@ export function AppShell({
   intro,
   children,
 }: {
-  title: string;
-  intro: string;
+  /** Leave out when the page draws its own heading. */
+  title?: string;
+  intro?: string;
   children: ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
+
   return (
-    <>
-      <header className="bar">
-        <div className="container bar__row">
-          <Link href="/" className="wordmark">
+    <div className="shell">
+      <header className="side">
+        <div className="side__top">
+          <Link href="/" className="brand">
+            <Image src="/logo.jpg" alt="" width={36} height={36} />
             TrueRole
           </Link>
-          <nav aria-label="Main">
-            <Suspense fallback={<PlainLinks />}>
-              <NavLinks />
-            </Suspense>
-          </nav>
+          <button
+            type="button"
+            className="side__toggle"
+            aria-expanded={open}
+            aria-controls="side-nav"
+            onClick={() => setOpen(!open)}
+          >
+            <Icon name="menu" />
+            <span className="visually-hidden">Menu</span>
+          </button>
         </div>
+        <nav id="side-nav" aria-label="Main" data-open={open} onClick={() => setOpen(false)}>
+          <Suspense fallback={<Links pathname={null} />}>
+            <CurrentLinks />
+          </Suspense>
+        </nav>
       </header>
-      <main className="container page">
-        <div className="page__head">
-          <h1>{title}</h1>
-          <p>{intro}</p>
-        </div>
+      <main className="page">
+        {title && (
+          <div className="page__head">
+            <h1>{title}</h1>
+            <p>{intro}</p>
+          </div>
+        )}
         {children}
       </main>
-    </>
+    </div>
   );
 }

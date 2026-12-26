@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Sources" };
 
 export default function SourcesPage() {
   return (
-    <AppShell title="Sources" intro="Each job board, its last run and whether it is paused.">
+    <AppShell title="Sources" intro="Each job board and its last run. Pausing a board is not built.">
       <SourcesPanel />
     </AppShell>
   );

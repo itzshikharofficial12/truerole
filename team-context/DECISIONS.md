@@ -19,3 +19,7 @@ Add new rows at the bottom. To reverse a decision, add a new row that says so.
 | 26 Dec | Jobs | The id of every job a board returns is still saved | A filtered job must not look closed |
 | 26 Dec | Jobs | Two-letter US state codes are not treated as proof of being outside India | Several are also Indian state codes |
 | 26 Dec | All | No paid services, including Zyte | No budget |
+| 26 Dec | Catalogue | `/opportunities` serves an unchecked preview of collected files, on local machines only | To see real listings in the web app before the pipeline and database exist |
+| 26 Dec | Catalogue | `GET /opportunities` returns `{items, total}` and takes `offset` and `limit` (proposal for Dev 2) | Page numbers need the total |
+| 26 Dec | Web | App screens share one sidebar, one panel style and `app.css`; the landing and sign-in pages keep their own look | The screens did not feel like one product |
+| 26 Dec | Ops | `/ops/sources` and `/ops/dashboards/collection` are read-only and answer on local machines only | No admin sign-in yet |

@@ -7,7 +7,7 @@ const CHOICES = ["Assessment", "Interview", "Offer", "Rejected", "No response"];
 export function OutcomeChoices() {
   const [choice, setChoice] = useState<string | null>(null);
   return (
-    <div className="choices">
+    <div className="card choices">
       {CHOICES.map((name) => (
         <button
           key={name}

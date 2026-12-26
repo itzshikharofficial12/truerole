@@ -12,7 +12,16 @@ export default function ReviewQueuePage() {
       title="Review queue"
       intro="Doubtful listings wait here with their reason. Approve and reject are not built."
     >
-      <ReviewPanel />
+      <div className="split">
+        <ReviewPanel />
+        <aside className="card stack">
+          <h2>What will be held</h2>
+          <p className="muted">
+            Listings from untrusted sources, or that fail a check on apply link, deadline,
+            eligibility, relevance or pay. Every decision is stored with its reason.
+          </p>
+        </aside>
+      </div>
     </AppShell>
   );
 }
