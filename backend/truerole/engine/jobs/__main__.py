@@ -34,7 +34,11 @@ def main(argv: list[str] | None = None) -> int:
 
     failed = sum(not r.ok for r in results)
     total = sum(r.count or 0 for r in results)
-    print(f"{total} listings from {len(results) - failed} boards, {failed} failed: {sink.folder}")
+    kept = sum(r.kept or 0 for r in results)
+    print(
+        f"kept {kept} of {total} listings from {len(results) - failed} boards, "
+        f"{failed} failed: {sink.folder}"
+    )
     return 1 if failed else 0
 
 

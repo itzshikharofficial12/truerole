@@ -11,7 +11,8 @@ class AshbyCollector(JobBoardCollector):
     source_key = "ashby"
 
     def fetch(self, board: str) -> list[RawListing]:
-        data = self._get_json(f"{API_URL}/{self._board_path(board)}")
+        url = f"{API_URL}/{self._board_path(board)}"
+        data = self._get_json(url, {"includeCompensation": "true"})
         jobs = data.get("jobs") if isinstance(data, dict) else None
         if not isinstance(jobs, list):
             raise FetchError("ashby: unexpected response")

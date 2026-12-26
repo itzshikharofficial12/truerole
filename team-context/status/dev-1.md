@@ -12,6 +12,7 @@ Last updated: 26 Dec
 
 This order replaces the one in section 6 of `docs/DEV1_IMPLEMENTATION_PLAN.md`.
 
+0. India filter: built on `feat/jobs-india-filter`, committed, PR to be raised
 1. Message Dev 2 and Dev 3 about the open questions below
 2. Database tables for companies and runs (needs the migration question answered)
 3. Expiry rules and link checker
@@ -26,5 +27,5 @@ This order replaces the one in section 6 of `docs/DEV1_IMPLEMENTATION_PLAN.md`.
 
 ## Not working yet
 
-- Listings are not stored in a database, filtered or normalised
+- Listings are not stored in a database or normalised. Dev 2 may prefer to do the India filtering
 - Old run folders (about 98 MB each) are not deleted

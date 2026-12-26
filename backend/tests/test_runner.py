@@ -52,7 +52,11 @@ def test_failures_are_recorded_and_do_not_stop_the_run(tmp_path) -> None:
 
     assert [(r.ok, r.count) for r in results] == [(False, None)] * 3 + [(True, 1)]
     assert all(r.error for r in results[:3])
-    assert sorted(p.name for p in sink.folder.iterdir()) == ["fake-good.json", "summary.json"]
+    assert sorted(p.name for p in sink.folder.iterdir()) == [
+        "fake-good.ids.json",
+        "fake-good.json",
+        "summary.json",
+    ]
     assert len(json.loads((sink.folder / "summary.json").read_text())) == 4
 
 

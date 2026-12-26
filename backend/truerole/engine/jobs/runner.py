@@ -11,6 +11,7 @@ from truerole.engine.collectors.base import Collector, FetchError
 from truerole.engine.collectors.greenhouse import GreenhouseCollector
 from truerole.engine.collectors.lever import LeverCollector
 from truerole.engine.jobs.companies import Company
+from truerole.engine.jobs.location import is_outside_india
 from truerole.engine.schema import RawListing
 
 logger = logging.getLogger(__name__)
@@ -20,8 +21,9 @@ COLLECTORS: dict[str, type[Collector]] = {
     c.source_key: c for c in (GreenhouseCollector, LeverCollector, AshbyCollector)
 }
 
-# Where listings go. The pipeline's ingest step replaces the file sink later.
-Sink = Callable[[Company, list[RawListing]], None]
+# Where listings go: the ones kept, plus the id of every listing the board returned, so a listing
+# that was filtered out is never mistaken for a closed one. Pipeline ingest replaces this later.
+Sink = Callable[[Company, list[RawListing], list[str]], None]
 
 
 class Result(BaseModel):
@@ -29,7 +31,8 @@ class Result(BaseModel):
     source: str
     board: str
     ok: bool
-    count: int | None = None  # None when the run failed: unknown, not zero
+    count: int | None = None  # returned by the board; None when the run failed, not zero
+    kept: int | None = None  # left after dropping those clearly outside India
     error: str | None = None
     finished_at: datetime
 
@@ -38,14 +41,15 @@ def run(companies: list[Company], collectors: Mapping[str, Collector], sink: Sin
     """Collect every company. A failure is recorded and never stops the others."""
     results = []
     for company in companies:
-        count = error = None
+        count = kept = error = None
         try:
             collector = collectors.get(company.source)
             if collector is None:
                 raise FetchError(f"no collector for source {company.source!r}")
             listings = collector.fetch(company.board)
-            sink(company, listings)
-            count = len(listings)
+            wanted = [j for j in listings if not is_outside_india(j.source_key, j.payload)]
+            sink(company, wanted, [j.external_id for j in listings])
+            count, kept = len(listings), len(wanted)
         except FetchError as failure:
             error = str(failure)
         except Exception as failure:  # a bug in one collector must not lose the whole run
@@ -57,11 +61,12 @@ def run(companies: list[Company], collectors: Mapping[str, Collector], sink: Sin
             board=company.board,
             ok=error is None,
             count=count,
+            kept=kept,
             error=error,
             finished_at=datetime.now().astimezone(),
         )
         if result.ok:
-            logger.info("ok     %s: %d listings", company.name, count)
+            logger.info("ok     %s: kept %d of %d", company.name, kept, count)
         else:
             logger.warning("failed %s: %s", company.name, error)
         results.append(result)

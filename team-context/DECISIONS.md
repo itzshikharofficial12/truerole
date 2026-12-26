@@ -15,3 +15,7 @@ Add new rows at the bottom. To reverse a decision, add a new row that says so.
 | 26 Dec | Ops | Pause and events endpoints postponed | No admin sign-in yet, so they would be open to anyone |
 | 26 Dec | Jobs | Reminders postponed | No students or applications to remind |
 | 26 Dec | Repo | No AI tool branding in commits or files from now on; published history is not rewritten | Rewriting shared `main` can break other clones |
+| 26 Dec | Jobs | Save only jobs that are not clearly outside India. Blank, "Remote", "APAC" and unrecognised places are kept | Students are in India; unknown is not "no" |
+| 26 Dec | Jobs | The id of every job a board returns is still saved | A filtered job must not look closed |
+| 26 Dec | Jobs | Two-letter US state codes are not treated as proof of being outside India | Several are also Indian state codes |
+| 26 Dec | All | No paid services, including Zyte | No budget |

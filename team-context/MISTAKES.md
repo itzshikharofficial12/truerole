@@ -11,3 +11,4 @@ Add new rows at the bottom.
 | 26 Dec | A logo commit went straight to `main`, on request | Use a PR, even for small changes |
 | 26 Dec | Collector code was written before the plan was agreed with its owner | Agree the plan first, then write code |
 | 26 Dec | A local `npm` step left `web/package-lock.json` changed without anyone meaning to | Check `git status` and do not commit lockfile changes you did not make |
+| 26 Dec | An India job count (1,087) was reported from a match on big cities only, so it was too low | Look at the real values before quoting a number from a pattern match |

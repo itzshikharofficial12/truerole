@@ -148,3 +148,11 @@ def test_unsafe_board_name_never_reaches_the_network(cls, board) -> None:
 
     with pytest.raises(FetchError):
         make(cls, handler).fetch(board)
+
+
+def test_ashby_asks_for_pay() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.params["includeCompensation"] == "true"
+        return httpx.Response(200, json={"jobs": []})
+
+    assert make(AshbyCollector, handler).fetch("acme") == []
