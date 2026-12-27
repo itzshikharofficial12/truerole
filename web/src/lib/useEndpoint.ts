@@ -10,6 +10,7 @@ export type EndpointState<T> =
   | { kind: "offline" }
   | { kind: "missing" }
   | { kind: "signed-out" }
+  | { kind: "forbidden" }
   | { kind: "error"; status: number | null }
   | { kind: "empty" }
   | { kind: "ready"; data: T };
@@ -17,7 +18,8 @@ export type EndpointState<T> =
 function fromError<T>(error: unknown): EndpointState<T> {
   if (error instanceof ApiError) {
     if (error.status === 404 || error.status === 405) return { kind: "missing" };
-    if (error.status === 401 || error.status === 403) return { kind: "signed-out" };
+    if (error.status === 401) return { kind: "signed-out" };
+    if (error.status === 403) return { kind: "forbidden" };
     return { kind: "error", status: error.status };
   }
   // fetch() rejects with TypeError when nothing is listening or CORS blocks the call.

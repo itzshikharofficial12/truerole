@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from truerole.api.catalogue.routes import router as catalogue_router
 from truerole.api.ops.routes import router as ops_router
 from truerole.api.recs.routes import router as recs_router
+from truerole.api.students.auth_routes import router as auth_router
 from truerole.api.students.routes import router as students_router
 from truerole.config import settings
 
@@ -28,4 +29,5 @@ def health() -> dict[str, str]:
 app.include_router(ops_router, prefix="/ops", tags=["ops (Dev 1)"])
 app.include_router(catalogue_router, prefix="/opportunities", tags=["catalogue (Dev 2)"])
 app.include_router(recs_router, prefix="/recs", tags=["recommendations (Dev 2)"])
+app.include_router(auth_router, prefix="/auth", tags=["sign-in (Dev 3)"])
 app.include_router(students_router, prefix="/me", tags=["students (Dev 3)"])

@@ -42,6 +42,12 @@ export interface Opportunity {
   status: string;
 }
 
+/** GET /auth/me. */
+export interface Me {
+  email: string;
+  is_admin: boolean;
+}
+
 /** One page of GET /opportunities. */
 export interface OpportunityPage {
   items: Opportunity[];

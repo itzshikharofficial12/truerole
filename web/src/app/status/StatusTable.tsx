@@ -9,6 +9,7 @@ import { useEndpoint } from "@/lib/useEndpoint";
 const ROUTES = [
   { path: "/health", feature: "Backend is up", screen: null },
   { path: "/opportunities", feature: "Catalogue search", screen: "/explore" },
+  { path: "/auth/me", feature: "Sign-in", screen: "/login" },
   { path: "/recs/feed", feature: "Recommended feed", screen: "/feed" },
   { path: "/me/profile", feature: "Student profile", screen: "/profile" },
   { path: "/me/saves", feature: "Saved listings", screen: null },

@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     # Only accounts on this email domain may sign in (college login).
     allowed_email_domain: str = ""
     web_origin: str = "http://localhost:3000"
+    api_origin: str = "http://localhost:8000"
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    # Sign in as any email without Google. Works only when environment is also "local".
+    dev_sign_in: bool = False
 
 
 settings = Settings()

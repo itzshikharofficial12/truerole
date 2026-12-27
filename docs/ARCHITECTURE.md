@@ -26,7 +26,7 @@ truerole/
 │   │   │   ├── ops/             # /ops: source health, events       (Dev 1)
 │   │   │   ├── catalogue/       # /opportunities: search, review    (Dev 2)
 │   │   │   ├── recs/            # /recs: feed, high-chance          (Dev 2)
-│   │   │   └── students/        # /me: profile, saves, applications (Dev 3)
+│   │   │   └── students/        # /auth, /me: profile, saves, applications (Dev 3)
 │   │   ├── engine/
 │   │   │   ├── schema.py        # shared opportunity format         (all 3)
 │   │   │   ├── collectors/      # Greenhouse, Lever, Ashby          (Dev 1)
@@ -95,7 +95,8 @@ Every transition stores a reason code, the policy/parser version and a timestamp
 | `validation_results` | Dev 2 | Per-revision check results + reason codes |
 | `review_items` | Dev 2 | Review queue entries + admin decision |
 | `skills`, `skill_aliases` | Dev 2 | Shared skills list |
-| `students` | Dev 3 | Account (college login) |
+| `students` | Dev 3 | Account (college login), admin flag |
+| `student_sessions` | Dev 3 | Signed-in browsers (hashed tokens) |
 | `profiles` | Dev 3 | Grad year, degree, branch, preferences, skills (have / want) |
 | `saves` | Dev 3 | Saved opportunities |
 | `applications` | Dev 3 | Tracker entry + current stage |
@@ -120,6 +121,10 @@ Every transition stores a reason code, the policy/parser version and a timestamp
 | `GET /recs/feed` | Dev 2 | 3 | Ranked eligible feed with reasons |
 | `POST /recs/feedback` | Dev 2 | 3 | Dismiss / show fewer / hide company |
 | `GET /recs/high-chance` | Dev 2 | 4 | High-chance opportunities |
+| `GET /auth/login`, `GET /auth/callback` | Dev 3 | 2 | Sign in with Google |
+| `POST /auth/logout` | Dev 3 | 2 | Sign out |
+| `GET /auth/me` | Dev 3 | 2 | Who is signed in: `email`, `is_admin` |
+| `POST /auth/dev` | Dev 3 | 2 | Sign in without Google; local development only |
 | `GET/PUT /me/profile` | Dev 3 | 2 | Profile + preferences |
 | `GET/POST/DELETE /me/saves` | Dev 3 | 3 | Saves |
 | `GET/POST/PATCH /me/applications` | Dev 3 | 3 | Tracker |

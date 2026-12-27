@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Text, func, text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Text, false, func, text
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -10,7 +10,7 @@ from truerole.db import Base
 
 
 class Student(Base):
-    """One account. How a student signs in is added with the sign-in work."""
+    """One account."""
 
     __tablename__ = "students"
     # One person must not get two accounts through different capitals.
@@ -18,7 +18,23 @@ class Student(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(Text, unique=True)
+    # Google's permanent id for the person. An email can be given to someone else later.
+    google_sub: Mapped[str | None] = mapped_column(Text, unique=True)
+    # Changed only by hand in the database. No route may set it.
+    is_admin: Mapped[bool] = mapped_column(default=False, server_default=false())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class StudentSession(Base):
+    """A signed-in browser. Only a hash is kept, so a leaked table cannot be used to sign in."""
+
+    __tablename__ = "student_sessions"
+
+    token_hash: Mapped[str] = mapped_column(Text, primary_key=True)
+    student_id: Mapped[int] = mapped_column(
+        ForeignKey("students.id", ondelete="CASCADE"), index=True
+    )
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 def _text_list() -> Mapped[list[str]]:
