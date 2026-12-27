@@ -15,3 +15,4 @@ Add new rows at the bottom.
 | 26 Dec | Explore stopped at 100 results with no way to see more | Any list that can grow needs pages |
 | 26 Dec | Job descriptions lost their headings and bullets and became a wall of text | Read a real page as a student would before calling it done |
 | 26 Dec | The filter judged an office name without its address, so US jobs stayed | Keep parts of one place together |
+| 27 Dec | A text search of three terms pages found no scraping rules, only because the text loads with JavaScript | Read terms in a browser; an empty search is not permission |

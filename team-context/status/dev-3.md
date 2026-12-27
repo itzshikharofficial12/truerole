@@ -16,6 +16,9 @@ Last updated: 27 Dec
 
 ## Open questions
 
+Hackathon research is done: [docs/HACKATHON_SOURCES.md](../../docs/HACKATHON_SOURCES.md). No major platform clearly
+allows collection, so permission requests must be sent. All: do coding contests belong in TrueRole?
+
 See section 4 of the plan. The urgent ones:
 
 - All: sign-in method, and who creates the Google client
