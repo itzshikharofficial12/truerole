@@ -55,6 +55,10 @@
   .signin__fox { justify-self: center; width: auto; max-height: 70svh; }
   .signin > div { display: grid; justify-items: start; gap: var(--space-md); }
   .signin h1 { font-size: var(--text-display); line-height: 1.05; text-transform: uppercase; }
+  .signin__error { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-control); background: var(--color-error-soft); color: var(--color-ink); }
+  .signin__dev { display: grid; gap: var(--space-xs); width: min(100%, 26rem); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-field-lift); font-size: var(--text-sm); }
+  .signin__dev > div { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .signin__dev input { flex: 1 1 12rem; min-width: 0; min-height: 44px; padding: 0 var(--space-sm); border: 0; border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-ink); }
 
   @media (max-width: 40rem) {
     .hero { --title-size: 32vw; }
