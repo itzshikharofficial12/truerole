@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { API_URL } from "@/lib/api";
@@ -14,7 +15,9 @@ export function describe(state: EndpointState<unknown>): { label: string; detail
     case "missing":
       return { label: "Not built", detail: "The backend is running but has no route for this yet." };
     case "signed-out":
-      return { label: "Sign-in needed", detail: "The route exists and refused an anonymous request." };
+      return { label: "Sign-in needed", detail: "Sign in with your college account to see this." };
+    case "forbidden":
+      return { label: "Not allowed", detail: "Your account cannot open this." };
     case "error":
       return {
         label: "Failing",
@@ -56,6 +59,7 @@ export function EndpointPanel<T>({ path, expects, children, compact }: Props<T>)
         <span>
           {expects}: {detail}
         </span>
+        {state.kind === "signed-out" && <Link href="/login">Sign in</Link>}
       </p>
     );
   }
@@ -65,6 +69,11 @@ export function EndpointPanel<T>({ path, expects, children, compact }: Props<T>)
       <h2>{expects}</h2>
       <p>{detail}</p>
       {state.kind === "ready" && <p>This screen waits for an agreed response shape.</p>}
+      {state.kind === "signed-out" && (
+        <Link className="btn" href="/login">
+          Sign in
+        </Link>
+      )}
       <code>GET {path}</code>
     </section>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useState, type ReactNode } from "react";
 
+import { Account } from "./Account";
 import { Icon, type IconName } from "./Icon";
 
 const GROUPS: { name: string; links: { href: string; label: string; icon: IconName }[] }[] = [
@@ -83,6 +84,7 @@ export function AppShell({
           <Suspense fallback={<Links pathname={null} />}>
             <CurrentLinks />
           </Suspense>
+          <Account />
         </nav>
       </header>
       <main className="page">
