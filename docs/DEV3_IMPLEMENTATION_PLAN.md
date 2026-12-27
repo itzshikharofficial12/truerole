@@ -35,10 +35,10 @@ Work marked "blocks" does not start until the decision is made.
 
 | # | Question | Proposal | Who decides | Blocks |
 |---|---|---|---|---|
-| Q1 | How do students sign in? | Google sign-in, limited to `ALLOWED_EMAIL_DOMAIN`, checked on the server | All; someone must create the Google client | PR 5 |
+| Q1 | How do students sign in? | **Agreed 27 Dec:** Google sign-in, limited to `ALLOWED_EMAIL_DOMAIN`, checked on the server | All; someone must create the Google client | PR 5 |
 | Q2 | Who writes migrations? `CONTRIBUTING.md` says each owner; `migrations/env.py` says only Dev 2 | **Agreed 27 Dec:** each owner writes their own, Dev 2 reviews | All | PR 3 |
-| Q3 | Where do sign-in routes live? None are in the API contract | A new `/auth` router, owned by Dev 3 (one line in `main.py`) | All (contract change) | PR 5 |
-| Q4 | Who is an admin? | An `is_admin` column on `students`, set by hand in the database | All | PR 5 |
+| Q3 | Where do sign-in routes live? None are in the API contract | **Agreed 27 Dec:** a new `/auth` router, owned by Dev 3 (one line in `main.py`) | All (contract change) | PR 5 |
+| Q4 | Who is an admin? | **Agreed 27 Dec:** an `is_admin` column on `students`, set by hand in the database | All | PR 5 |
 | Q5 | What does an application point to? The preview's ids may not match Dev 2's final ids | Store the opportunity id as text with no foreign key until Dev 2's table exists; no real student data before then | Dev 2 | PR 8 |
 | Q6 | Where do imported rows go? There is no ingest function yet | The import returns `RawListing`; Dev 2's ingest stores them | Dev 1, Dev 2 | Storage only, not PR 2 |
 
