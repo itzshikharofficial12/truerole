@@ -1,4 +1,7 @@
-"""Alembic environment. Owner: Dev 2. Only Dev 2 creates migrations."""
+"""Alembic environment. Owner: Dev 2.
+
+Each owner writes migrations for their own models; Dev 2 reviews them.
+"""
 
 from alembic import context
 from sqlalchemy import engine_from_config, pool
