@@ -1,0 +1,4 @@
+type,title,organization,apply_url,external_id,locations,work_mode,grad_years,min_pay,max_pay,currency,pay_period,deadline,registration_deadline,starts_at,ends_at,format,team_size_min,team_size_max,themes,prizes
+internship,Backend Intern,Example Labs,https://example.com/jobs/1,,Bengaluru; Pune,hybrid,2027;2028,20000,30000,INR,month,2027-01-31,,,,,,,,
+hackathon,Example Hack,Example Club,https://example.com/hack,hack-1,,,,,,,,,2027-01-10,2027-01-15T09:00:00+05:30,2027-01-16,online,2,4,AI; Health,"Trophies, swag"
+full_time,Data Analyst,Example Corp,https://example.com/jobs/2,,,,,,,,,,,,,,,,,
