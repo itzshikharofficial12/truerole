@@ -27,3 +27,36 @@ def test_hackathon_keeps_registration_separate_from_event_dates() -> None:
         ),
     )
     assert opp.event.registration_deadline != opp.event.starts_at
+
+
+def test_raw_listing_board_and_organization_default_to_unknown() -> None:
+    from datetime import UTC, datetime
+
+    from truerole.engine.schema import RawListing
+
+    raw = RawListing(
+        source_key="greenhouse",
+        external_id="1",
+        url="https://example.com/jobs/1",
+        fetched_at=datetime.now(UTC),
+        payload={},
+    )
+    assert raw.board is None
+    assert raw.organization is None
+
+
+def test_role_family_only_accepts_known_values() -> None:
+    import pytest
+    from pydantic import ValidationError
+
+    base = dict(
+        type=OpportunityType.FULL_TIME,
+        title="Engineer",
+        organization="Acme",
+        apply_url="https://example.com/jobs/1",
+        source_key="greenhouse",
+        external_id="1",
+    )
+    assert Opportunity(**base, role_family="backend").role_family == "backend"
+    with pytest.raises(ValidationError):
+        Opportunity(**base, role_family="rockstar")

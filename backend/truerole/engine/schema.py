@@ -36,6 +36,53 @@ class Eligibility(StrEnum):
     UNCLEAR = "unclear"
 
 
+class RoleFamily(StrEnum):
+    """Role families for listings and `profiles.roles`. Use `OTHER`, not a guess, when unclear."""
+
+    BACKEND = "backend"
+    FRONTEND = "frontend"
+    FULLSTACK = "fullstack"
+    MOBILE = "mobile"
+    DATA = "data"
+    ML = "ml"
+    DEVOPS = "devops"
+    SECURITY = "security"
+    QA = "qa"
+    DESIGN = "design"
+    PRODUCT = "product"
+    OTHER = "other"
+
+
+class CheckResult(StrEnum):
+    """Outcome of one validation rule. `UNKNOWN` sends a listing to review; it is never a pass."""
+
+    PASS = "pass"
+    FAIL = "fail"
+    UNKNOWN = "unknown"
+
+
+class ReasonCode(StrEnum):
+    """Why a listing was held, rejected or expired. Stored with each decision; shown to admins."""
+
+    # Required fields
+    MISSING_TITLE = "missing_title"
+    MISSING_ORG = "missing_org"
+    MISSING_APPLY_URL = "missing_apply_url"
+    MISSING_LOCATION = "missing_location"
+    # Availability
+    DEADLINE_PASSED = "deadline_passed"
+    BAD_LINK = "bad_link"
+    LINK_UNCHECKED = "link_unchecked"
+    GONE_FROM_SOURCE = "gone_from_source"  # missing from two successful runs of every linked source
+    # Quality
+    PAY_OUTLIER = "pay_outlier"
+    LOW_CONTENT = "low_content"
+    OFF_TOPIC = "off_topic"
+    # Trust and identity
+    UNTRUSTED_SOURCE = "untrusted_source"
+    POSSIBLE_DUPLICATE = "possible_duplicate"
+
+
 class Status(StrEnum):
     RAW = "raw"
     NORMALIZED = "normalized"
@@ -51,6 +98,10 @@ class RawListing(BaseModel):
 
     source_key: str  # e.g. "greenhouse", "devpost", "admin_import"
     external_id: str  # the source's own stable id for this listing
+    # The board within the source, e.g. a company's Greenhouse board. None if the source has none.
+    board: str | None = None
+    # The employer or organizer, when the collector knows it from outside the payload.
+    organization: str | None = None
     url: HttpUrl
     fetched_at: datetime
     payload: dict  # the raw JSON/fields exactly as the source returned them
@@ -83,7 +134,7 @@ class Opportunity(BaseModel):
     type: OpportunityType
     title: str
     organization: str
-    role_family: str | None = None  # e.g. "backend", "data", "ml", "frontend"
+    role_family: RoleFamily | None = None
     description: str | None = None
     skills_required: list[str] = Field(default_factory=list)  # canonical skill ids
     skills_preferred: list[str] = Field(default_factory=list)
