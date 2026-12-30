@@ -15,6 +15,8 @@ An automated engine collects listings from allowed sources (Greenhouse, Lever, A
 | [docs/PLAN.md](docs/PLAN.md) | What we're building, each dev's role, the week-by-week timeline to 20 Jan |
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | How we work: branches, commits, PRs, reviews, ownership |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, repo layout, data flow, data model, API contract |
+| [Dev 1](docs/DEV1_IMPLEMENTATION_PLAN.md) · [Dev 2](docs/DEV2_IMPLEMENTATION_PLAN.md) · [Dev 3](docs/DEV3_IMPLEMENTATION_PLAN.md) plans | Each developer's own plan: what they own, the order of their PRs, what they need from the others |
+| [team-context/](team-context/README.md) | What actually happened: status of each area, decisions, mistakes |
 
 ## Quick start
 
