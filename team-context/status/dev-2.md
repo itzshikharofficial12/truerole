@@ -1,20 +1,20 @@
 # Dev 2: Data & Intelligence
 
-Last updated: 30 Dec
+Last updated: 31 Dec
 
 ## Done
 
+- Contract PR: `RawListing.board`/`organization`, `RoleFamily`, `CheckResult`, `ReasonCode` (`feat/models-schema-contract`)
 - @itzshikharofficial12 named as Dev 2 in CODEOWNERS and the docs (`docs/plan-dev2`)
 - Plan: [docs/DEV2_IMPLEMENTATION_PLAN.md](../../docs/DEV2_IMPLEMENTATION_PLAN.md), including answers to the
   open questions from Dev 1 and Dev 3 (section 4)
 
 ## Next, in order
 
-1. Contract PR: `RawListing.board` and `organization`, role families, reason codes in `schema.py`
-2. Catalogue tables and migration
-3. Normaliser and `ingest()`
-4. `GET /opportunities` from the database
-5. `/recs/feed` stub, Mon 4 Jan
+1. Catalogue tables and migration
+2. Normaliser and `ingest()`
+3. `GET /opportunities` from the database
+4. `/recs/feed` stub, Mon 4 Jan
 
 ## Open questions
 
