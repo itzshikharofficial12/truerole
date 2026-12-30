@@ -1,6 +1,7 @@
 # Who must review changes to each area. GitHub requests their review automatically.
-# TODO: replace @itzshikharofficial12 on the Dev 2 lines with that dev's GitHub handle.
-#   Dev 1 = Collection & Ops | Dev 2 = Data & Intelligence | Dev 3 = Student Product
+#   Dev 1 = Collection & Ops (@tarunyaprogrammer)
+#   Dev 2 = Data & Intelligence (@itzshikharofficial12)
+#   Dev 3 = Student Product (@swas78)
 # Later lines win over earlier ones.
 
 # Shared contracts: everyone
@@ -21,7 +22,7 @@
 /docker-compose.yml                       @tarunyaprogrammer
 /.github/workflows/                       @tarunyaprogrammer
 
-# Dev 2: Data & Intelligence
+# Dev 2: Data & Intelligence (@itzshikharofficial12)
 /backend/truerole/engine/pipeline/        @itzshikharofficial12
 /backend/truerole/api/catalogue/          @itzshikharofficial12
 /backend/truerole/api/recs/               @itzshikharofficial12

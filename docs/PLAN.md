@@ -45,7 +45,7 @@ You own everything that **brings data in on a schedule** and everything that **w
 
 **Folders:** `backend/truerole/engine/collectors/`, `engine/jobs/`, `api/ops/`, `models/sources.py`, `models/activity.py`, `web/src/app/admin/dashboards/`, `docker-compose.yml`, `.github/workflows/`
 
-### Dev 2: Data & Intelligence ("turning raw data into trusted, ranked opportunities")
+### Dev 2 (@itzshikharofficial12): Data & Intelligence ("turning raw data into trusted, ranked opportunities")
 You own the **shared data format** and everything that **decides** something about a listing or a match.
 - The shared opportunity format (`engine/schema.py`) and the database session
 - Normaliser: raw source data → shared format

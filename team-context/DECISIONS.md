@@ -28,3 +28,5 @@ Add new rows at the bottom. To reverse a decision, add a new row that says so.
 | 27 Dec | Sign-in | Google sign-in, for the college email domain only, through new `/auth` routes | Students already have college accounts |
 | 27 Dec | Sign-in | Admins are marked by an `is_admin` column, changed only by hand in the database | No route can make someone an admin |
 | 27 Dec | Sign-in | An email that returns with a different Google account is refused, not linked | The college may reuse an address |
+| 30 Dec | Profiles | `profiles` is accepted for ranking as it is; skills stay free text and map to skill ids through aliases when read | Dev 3 asked; no change needed |
+| 30 Dec | Events | A `registration_deadline` given as a date alone means 23:59 that day, India time | Dev 3 proposed; Dev 2 agrees |
