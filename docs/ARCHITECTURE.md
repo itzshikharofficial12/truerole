@@ -89,12 +89,14 @@ Every transition stores a reason code, the policy/parser version and a timestamp
 | `link_checks` | Dev 1 | Apply-link check history |
 | `activity_events` | Dev 1 | Views, clicks, apply opens, saves, dismissals, confirmations, status changes |
 | `reminders` | Dev 1 | Sent reminders (for no-duplicate checks) |
-| `raw_records` | Dev 2 | Untouched source payloads |
-| `opportunities` | Dev 2 | Stable TrueRole id + current published revision |
-| `opportunity_revisions` | Dev 2 | Each normalised version + status |
-| `validation_results` | Dev 2 | Per-revision check results + reason codes |
-| `review_items` | Dev 2 | Review queue entries + admin decision |
+| `raw_records` | Dev 2 | Untouched source payloads; a new row only when the content changes |
+| `opportunities` | Dev 2 | Stable id (`opp_` + 16 hex), status, current revision, closed time and reason |
+| `opportunity_sources` | Dev 2 | (source, board, external id) → opportunity; one opportunity can have several |
+| `opportunity_revisions` | Dev 2 | Each normalised version + status; only complete versions can be published |
+| `validation_results` | Dev 2 | Per-revision check results; anything but a pass has a reason code |
+| `review_items` | Dev 2 | Review queue entries + admin decision; at most one open per revision |
 | `skills`, `skill_aliases` | Dev 2 | Shared skills list |
+| `rec_feedback` | Dev 2 | Dismiss / show fewer / hide company (Week 3) |
 | `students` | Dev 3 | Account (college login), admin flag |
 | `student_sessions` | Dev 3 | Signed-in browsers (hashed tokens) |
 | `profiles` | Dev 3 | Grad year, degree, branch, preferences, skills (have / want) |
