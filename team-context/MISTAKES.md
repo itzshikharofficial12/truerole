@@ -18,3 +18,4 @@ Add new rows at the bottom.
 | 27 Dec | A text search of three terms pages found no scraping rules, only because the text loads with JavaScript | Read terms in a browser; an empty search is not permission |
 | 27 Dec | Alembic generated a unique constraint with no name, so the migration could not be undone | Read generated migrations, name every constraint, and run the undo |
 | 30 Dec | Dev 2's `schema.py` and catalogue tables, due 23 Dec, were not delivered, so Dev 1 and Dev 3 built around the gap (file sink, unstored imports) | When a handoff will be late, say so on the day it is due, as `CONTRIBUTING.md` §9 asks |
+| 31 Dec | Alembic generated a foreign key to a table created later in the same migration, which would fail on upgrade | For tables that point at each other, add the key with `op.create_foreign_key` after both, and run the upgrade on a real database |

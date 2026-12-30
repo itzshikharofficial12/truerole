@@ -4,6 +4,7 @@ Last updated: 30 Dec
 
 ## Done
 
+- Catalogue tables and migration `7c1e2a9d4b10` (`feat/models-catalogue`)
 - @itzshikharofficial12 named as Dev 2 in CODEOWNERS and the docs (`docs/plan-dev2`)
 - Plan: [docs/DEV2_IMPLEMENTATION_PLAN.md](../../docs/DEV2_IMPLEMENTATION_PLAN.md), including answers to the
   open questions from Dev 1 and Dev 3 (section 4)
@@ -24,6 +25,6 @@ Last updated: 30 Dec
 
 ## Not working yet
 
-- Nothing in the pipeline, catalogue tables or recommendations is built
+- Nothing in the pipeline or recommendations is built; the catalogue tables exist but nothing writes to them
 - `/opportunities` still serves Dev 1's unchecked local preview
 - Overdue against `PLAN.md`: `schema.py` and tables (23 Dec), the `/opportunities` stub (28 Dec)
